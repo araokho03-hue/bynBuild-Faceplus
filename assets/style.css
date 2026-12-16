@@ -1,0 +1,245 @@
+/* ============ إعادة ضبط ============ */
+*,
+*::before,
+*::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Kufi Arabic",
+               "Helvetica Neue", Tahoma, Arial, sans-serif;
+  background: #fff;
+  color: #1c1e21;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============ الشريط الأزرق ============ */
+.topbar {
+  background: #1877f2;
+  height: 52px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: env(safe-area-inset-top);
+}
+
+.wordmark {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  line-height: 1;
+  transform: translateY(-1px);
+  user-select: none;
+}
+
+/* ============ التخطيط ============ */
+.wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.card { padding: 22px 16px 4px; }
+
+/* ============ الحقول ============ */
+.field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.field input {
+  width: 100%;
+  height: 54px;
+  padding: 0 15px;
+  font-size: 17px;
+  font-family: inherit;
+  color: #1c1e21;
+  background: #fff;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field input::placeholder { color: #8a8d91; opacity: 1; }
+
+.field input:focus {
+  border-color: #1877f2;
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, .16);
+}
+
+.field.invalid input { border-color: #fa383e; }
+
+.passfield input { padding-left: 46px; }
+
+.eye {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 0;
+}
+.eye:active { background: #f0f2f5; }
+.eye.on svg { fill: #1877f2; }
+
+/* ============ رسالة الخطأ ============ */
+.err {
+  display: none;
+  color: #fa383e;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: -2px 2px 12px;
+  animation: shake .3s ease;
+}
+.err.show { display: block; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ============ الأزرار ============ */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, transform .06s ease;
+  user-select: none;
+}
+
+.btn:active { transform: scale(.985); }
+
+.btn.primary { background: #1877f2; color: #fff; }
+.btn.primary:active { background: #166fe5; }
+.btn.primary[disabled] { opacity: .6; pointer-events: none; }
+
+.btn.green { background: #42b72a; color: #fff; margin-top: 2px; }
+.btn.green:active { background: #36a420; }
+
+/* ============ رابط نسيت كلمة السر ============ */
+.forgot {
+  display: block;
+  text-align: center;
+  margin: 18px 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1877f2;
+  text-decoration: none;
+}
+.forgot:active { opacity: .7; }
+
+/* ============ الفاصل ============ */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #8a8d91;
+  font-size: 14px;
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: #dadde1;
+}
+
+/* ============ الفوتر ============ */
+.foot {
+  margin-top: auto;
+  padding: 24px 18px calc(22px + env(safe-area-inset-bottom));
+  text-align: center;
+  background: #f5f6f7;
+  border-top: 1px solid #e4e6eb;
+}
+
+.langs {
+  font-size: 12px;
+  color: #8a8d91;
+  line-height: 1.9;
+  direction: ltr;
+}
+.langs a { color: #8a8d91; text-decoration: none; }
+.langs a:hover { text-decoration: underline; }
+
+.meta {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8a8d91;
+}
+
+/* ============ شاشة الانتظار ============ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .16s ease, visibility .16s ease;
+  z-index: 999;
+}
+.overlay.show { opacity: 1; visibility: visible; }
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #e4e6eb;
+  border-top-color: #1877f2;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ovtext {
+  font-size: 15px;
+  color: #606770;
+  font-weight: 600;
+}
+
+/* ============ شاشات صغيرة جداً ============ */
+@media (max-height: 640px) {
+  .card { padding-top: 14px; }
+  .field input { height: 48px; font-size: 16px; }
+  .forgot { margin: 14px 0 16px; }
+}
